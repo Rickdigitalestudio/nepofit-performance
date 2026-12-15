@@ -1,51 +1,23 @@
-# Academia Nepofit Performance — Site + App
+# Nepofit Performance — Site 3D 360° com scroll
 
-Publicado automaticamente no **GitHub Pages** a cada `git push` (workflow em `.github/workflows/pages.yml`).
+Site 3D 360° de academia de performance, com programas, planos, horários, depoimentos, FAQ e semana grátis.
 
-- 🌐 Site: `https://SEU-USUARIO.github.io/NOME-DO-REPO/`
-- 📱 App do aluno: `https://SEU-USUARIO.github.io/NOME-DO-REPO/app/`
+🔗 **Ao vivo:** https://rickdigitalestudio.github.io/nepofit-performance/
 
-## Publicar (primeira vez)
+## Experiência 3D
 
-```powershell
-cd nepofit-publish
-gh auth login          # só na primeira vez
-gh repo create NOME-DO-REPO --public --source=. --push
-```
+- Diorama low-poly em corte (Three.js/WebGL) em tela cheia atrás do conteúdo
+- Câmera guiada pelo scroll: cada seção tem seu ângulo, rolando para cima reverte
+- Arraste para girar 360° com inércia · role para explorar
+- Hotspots numerados, pontinhos de navegação, barra de progresso e Tour 3D
+- Painéis bem opacos e legíveis no celular (mobile-first)
+- Conteúdo, preços e contatos reais do site original preservados
 
-Depois ative o Pages: **Settings → Pages → Source: GitHub Actions**.
+## Tecnologia
 
-## Atualizar depois
+HTML, CSS e JavaScript em arquivo único, Three.js via CDN, publicado no GitHub Pages.
 
-```powershell
-git add -A; git commit -m "atualiza site"; git push
-```
+---
 
-O deploy acontece sozinho em ~1 minuto.
-
-## Estrutura (versão 3D interativa)
-
-O site é uma landing estática com cena **Three.js** no hero. Sem build step — é só HTML/CSS/JS.
-
-| Arquivo | Função |
-|---|---|
-| `index.html` | Página única (hero, programas, sobre, galeria, horários, planos, depoimentos, FAQ, CTA, footer) |
-| `style.css` | Design system (lime `#C8FF00`, fontes Anton/Inter), layout responsivo e estados de interação |
-| `scene3d.js` | Cena 3D: halter, anilhas flutuantes, partículas e grade. `import` de `three` via importmap (CDN) |
-| `main.js` | Interações: cursor custom, tilt de cards, lightbox da galeria, menu mobile, FAQ, contadores animados |
-
-### O que é interativo
-- **Cena 3D** no hero reagindo a mouse e scroll (parallax da câmera).
-- **Clique no halter** para animar um "rep" com explosão de partículas.
-- **Cursor customizado**, cards com tilt, lightbox na galeria, menu hambúrguer no mobile.
-- Contadores animados, FAQ acordeão, reveal on scroll.
-
-### Modo estático (`?still`)
-Para gerar screenshots ou uma versão sem animação, adicione `?still` na URL:
-`https://SEU-USUARIO.github.io/NOME-DO-REPO/?still`
-A cena renderiza um quadro parado e as animações de entrada são puladas.
-
-### Notas
-- Se o WebGL falhar, a página continua 100% funcional (o script da cena se desativa sozinho).
-- `prefers-reduced-motion` é respeitado: animações pesadas são desligadas.
-- As fotos do hero/galeria usam Unsplash como placeholder — troque pelos registros reais da unidade.
+Feito pelo **Estúdio Rick Digital — Sites que Vendem**
+📲 WhatsApp: (11) 98942-6415
